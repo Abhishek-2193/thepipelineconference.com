@@ -32,9 +32,15 @@
 
         <div class="awards-stage" data-awards-stage>
             <div class="awards-stage-head">
-                <h2 id="awards-showcase-title">Voting is now open</h2>
+                {{ $votingClosed := false }}
+                {{ with $awards.vote_closes }}{{ if lt (time.AsTime .) now }}{{ $votingClosed = true }}{{ end }}{{ end }}
+                <h2 id="awards-showcase-title" data-awards-vote-heading>{{ if $votingClosed }}Voting has closed{{ else }}Voting is now open{{ end }}</h2>
                 {{ if $awards.vote_url }}
-                <a class="btn btn-accent awards-vote" href="{{ $awards.vote_url }}" target="_blank" rel="noopener noreferrer">Vote now</a>
+                {{ if $votingClosed }}
+                <span class="btn btn-past awards-vote" data-awards-vote aria-disabled="true">Voting closed</span>
+                {{ else }}
+                <a class="btn btn-accent awards-vote" data-awards-vote href="{{ $awards.vote_url }}" target="_blank" rel="noopener noreferrer">Vote now</a>
+                {{ end }}
                 {{ end }}
             </div>
 

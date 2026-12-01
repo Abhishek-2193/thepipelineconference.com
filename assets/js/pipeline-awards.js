@@ -161,6 +161,7 @@
                 if (status) {
                     status.textContent = "Voting has closed";
                 }
+                closeVoting(root);
                 window.clearInterval(timer);
                 return;
             }
@@ -180,6 +181,23 @@
             if (status && minuteKey !== announcedMinute) {
                 announcedMinute = minuteKey;
                 status.textContent = plural(days, "day") + ", " + plural(hours, "hour") + ", " + plural(minutes, "minute") + " remaining";
+            }
+        }
+
+        function closeVoting(root) {
+            root.querySelectorAll("[data-awards-vote]").forEach(function (button) {
+                button.classList.add("btn-past");
+                button.classList.remove("btn-accent");
+                button.removeAttribute("href");
+                button.removeAttribute("target");
+                button.removeAttribute("rel");
+                button.setAttribute("aria-disabled", "true");
+                button.setAttribute("tabindex", "-1");
+                button.textContent = "Voting closed";
+            });
+            var heading = root.querySelector("[data-awards-vote-heading]");
+            if (heading) {
+                heading.textContent = "Voting has closed";
             }
         }
 
